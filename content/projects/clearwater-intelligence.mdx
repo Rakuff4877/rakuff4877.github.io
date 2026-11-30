@@ -1,0 +1,79 @@
+---
+title: "ClearWater Intelligence"
+cardTitle: "ClearWater Intelligence (Concept)"
+subtitle: "Concept · Permitting Innovators submission"
+number: "04"
+summary: "A concept for software that reconciles wetland and stream mitigation credit records across states, submitted to the White House Council on Environmental Quality's Permitting Innovators program and selected for its Solutions Catalog."
+date: "2026"
+tags: ["Concept Submission", "Legal Research", "Product Build"]
+tools: ["Claude", "Python", "public RIBITS data exports"]
+featured: false
+section: main
+cover: "/projects/clearwater-intelligence/cover.svg"
+---
+
+<Section n="01" title="Overview">
+  <p>ClearWater Intelligence is a concept for software that pulls together scattered records of wetland and stream mitigation credits into one consistent ledger across states. When a project fills or damages a wetland, the Clean Water Act (Section 404) usually requires the developer to offset that harm, often by buying credits from a mitigation bank that has restored wetland somewhere else. Each bank's credits are tracked in the Army Corps of Engineers' RIBITS system.</p>
+  <p>I developed the concept as a submission to the White House Council on Environmental Quality's Permitting Innovators program, where it was selected for the program's Solutions Catalog. This page walks through how I got there, from research to a working demo, and where AI helped along the way.</p>
+</Section>
+
+<Section n="02" title="What is Permitting Innovators?">
+  <p>Permitting Innovators is a federal program, run by the White House Council on Environmental Quality (CEQ) with NASA's Center of Excellence for Collaborative Innovation, to bring outside technology into federal environmental reviews and permitting.</p>
+  <ul>
+    <li><strong>Call for solutions.</strong> In spring 2026, CEQ opened an open call (April 28 to June 2) for companies, startups, researchers and nonprofits to propose tools that would make reviews and permitting faster and more modern.</li>
+    <li><strong>Review and Expo.</strong> A panel of experts scored the submissions, and up to 50 of the highest-scoring were invited to demonstrate their solutions to federal agency staff at the Permitting Innovators Expo in July 2026.</li>
+    <li><strong>Solutions Catalog.</strong> Qualifying solutions are listed in a curated catalog that agencies use to find vetted tools as they carry out the federal Permitting Technology Action Plan. ClearWater was selected for this catalog.</li>
+  </ul>
+  <p><a href="https://permitting.innovation.gov/resources/permitting-innovators/" target="_blank" rel="noopener noreferrer">Program page on permitting.innovation.gov</a></p>
+</Section>
+
+<Section n="03" title="Problem">
+  <p>Before law school, I spent three years as a fund accountant for an institutional mitigation banking fund. A large part of the job was reconciling credit balances: matching what our ledgers said against what RIBITS showed, bank by bank and state by state.</p>
+  <p>RIBITS is the official record, but each state and Corps district keeps its data in its own format. There is no single ID that follows a credit from release to sale, and transaction history mostly lives in static exports. Operators, permit applicants and investors end up reconciling by hand. A July 2026 survey of 41 RIBITS users by the Environmental Policy Innovation Center (EPIC) independently found that reliable credit tracking was their top pain point.</p>
+</Section>
+
+<Section n="04" title="From research to building">
+  <p>I treated this the way I treat a legal issue: understand the rules and the facts myself first, then use AI to move faster, and test what it tells me against the real record.</p>
+  <Steps>
+    <li><span><strong>Start from a problem I lived.</strong> I wrote down the reconciliation steps I used to do by hand and where they broke. That became the problem statement, before I asked an AI tool anything.</span></li>
+    <li><span><strong>Talk to people in the industry.</strong> Before going further, I spoke with people who work in mitigation, environmental policy and permitting. I wanted to know whether the problem I saw from the fund-accounting side was the same one they ran into, and where it hurt most. Those conversations sharpened the problem statement and later shaped what I chose to cut.</span></li>
+    <li><span><strong>Learn the legal and data landscape.</strong> I used Claude to research how Section 404 credits work, how RIBITS publishes its data, and what already exists. One early finding shaped everything: RIBITS has no public API and its site disallows automated scraping. So I decided the build should rely on official exports and public map data, not on scraping a government site.</span></li>
+    <li><span><strong>Test claims against real data.</strong> Rather than trust a model's description of the data, I downloaded RIBITS exports for Maryland, Virginia, Florida and Minnesota and had Claude help me write Python scripts to parse them: 493 banks and 3,503 rows. Working with the actual records confirmed the core problem, since the same kinds of information are labeled and structured differently from state to state.</span></li>
+    <li><span><strong>Study the closest comparable.</strong> I read through the documentation for Virginia's SWaN platform, a state-run credit marketplace. That clarified the gap: SWaN serves one state's transactions, while the reconciliation problem I lived was across states and at the fund level.</span></li>
+    <li><span><strong>Cut scope on outside feedback.</strong> Early versions included a credit trading marketplace. Conversations with a nonprofit environmental policy organization convinced me reconciliation was the real need, so I cut the marketplace. I also set aside a blockchain component I had considered, because it wasn't needed to prove the core idea.</span></li>
+    <li><span><strong>Build a demo.</strong> With AI assistance, I built a three-module interactive demo that shows the concept on screen instead of only describing it.</span></li>
+    <li><span><strong>Plan before code.</strong> Before any production engineering, I worked with Claude to write a phased build plan. It puts the database design first, orders data sources from most to least reliable, and keeps a strict line between what's in scope and what isn't.</span></li>
+    <li><span><strong>Write the submissions.</strong> I wrote the Permitting Innovators submission and drafted an NSF small-business research (SBIR) Project Pitch, both under strict character limits and in plain language for non-specialist reviewers.</span></li>
+  </Steps>
+</Section>
+
+<Section n="05" title="Verification">
+  <p>The risk with AI-assisted research is a confident claim that doesn't hold up. My checks:</p>
+  <ul>
+    <li>Technical claims went into a submission only after I had tested them against the real RIBITS exports, not the model's summary of them.</li>
+    <li>Facts about how RIBITS can be accessed were checked against the site itself, which is what changed the data plan.</li>
+  </ul>
+</Section>
+
+<Section n="06" title="Results">
+  <ul>
+    <li>Selected for CEQ's Permitting Innovators Solutions Catalog.</li>
+    <li>A working three-module interactive demo.</li>
+    <li>Real RIBITS data parsed for four states (493 banks, 3,503 rows).</li>
+    <li>A drafted NSF SBIR Project Pitch and a phased build plan.</li>
+  </ul>
+  <LinkButton primary href="https://clearwater-intelligence-demo.netlify.app/" label="View the demo" />
+</Section>
+
+<Section n="07" title="Legal & ethical considerations">
+  <ul>
+    <li><strong>Respectful data access.</strong> RIBITS disallows automated scraping, so the data plan starts from official exports and public map data instead.</li>
+    <li><strong>The official record stays official.</strong> RIBITS remains the record that regulators rely on. The concept reconciles and explains the data; it does not replace Corps decisions.</li>
+    <li><strong>Candor.</strong> A concept submission is easy to oversell, especially with AI-polished writing. I keep what's built separate from what's planned.</li>
+  </ul>
+</Section>
+
+<Section n="08" title="Reflection">
+  <p>The most useful AI work on this project wasn't writing. It was checking: turning a claim about the data into a script I could run against the real files. Two decisions mattered most, and neither came from a model. The first was refusing to build on scraping a government site. The second was cutting the marketplace once people outside my own head told me reconciliation was the real problem.</p>
+  <p>It also confirmed the approach I use in my legal tools. I understand the problem first, plan before building, and treat the AI's output as a draft to verify.</p>
+</Section>

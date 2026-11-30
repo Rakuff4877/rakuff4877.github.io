@@ -1,0 +1,69 @@
+---
+title: "Passerby"
+number: "06"
+summary: "A web app for buying a stranger a coffee: pay ahead at a local café, someone who has signed up there gets a free coffee, and the café is paid through Stripe when the drink is served."
+date: "2026"
+tags: ["Product Build", "Prompt Design"]
+tools: ["Claude Code", "Claude API", "Next.js", "Supabase", "Stripe Connect"]
+featured: false
+section: other
+thumbnail: "/projects/passerby/home.jpg"
+cover: "/projects/passerby/home.jpg"
+---
+
+<Section n="01" title="Overview">
+  <p>Passerby lets anyone buy a coffee for a stranger at a partner café. A giver picks a café, adds a note and pays by card. The coffee goes to someone who has signed up there, or to a specific person through the QR code on their Passerby profile. At the counter, the barista scans a code, serves the drink, and the café is paid out automatically.</p>
+  <p>Like Paige, it's outside law and tax. It's where I learned to build something that handles real money, with accounts for three kinds of users: givers, people receiving coffee, and café owners.</p>
+  <LinkButton primary href="https://passerby-ebon.vercel.app" label="Visit the live site" />
+</Section>
+
+<Section n="02" title="Problem">
+  <p>Paying for the next person's coffee is a small kindness that only works if you happen to be standing in line. I wanted a way to do it from anywhere that still sends the money to a neighbourhood café, not to a gift card that may never be used.</p>
+  <p>For cafés, the pitch is pre-paid customers with nothing new to learn at the counter: one scan, and the payout arrives through Stripe.</p>
+</Section>
+
+<Section n="03" title="AI tools & workflow">
+  <p>I built Passerby with Claude Code, working from written plans rather than open-ended requests.</p>
+  <Steps>
+    <li><span><strong>Design plan first.</strong> Each redesign started as a written plan: the look, the colours and type, every page in scope, and ground rules. The most important rule was that a redesign may change how pages look but must not touch payment, payout, webhook or reconciliation code.</span></li>
+    <li><span><strong>One phase per session.</strong> Each session began by having Claude Code read the plan and the existing code and propose a file-by-file plan before writing anything. Each phase was checked in the browser at desktop and phone widths before it was merged.</span></li>
+    <li><span><strong>Features in small branches.</strong> Payments, café payouts, check-ins, profile photos and the café portal each went in as a separate pull request, so every change could be reviewed and rolled back on its own.</span></li>
+    <li><span><strong>Marketing content.</strong> A small script uses the Claude API with a written brand guide and post templates to draft a week of social posts: captions, art direction and image prompts. The drafts come to me for review; nothing posts automatically.</span></li>
+  </Steps>
+  <Gallery>
+    <Shot src="/projects/passerby/give.jpg" alt="Give a coffee page with a list of partner cafés and a note form" caption="Give: pick a café, add a note, pay" />
+    <Shot src="/projects/passerby/demo.jpg" alt="A sample Passerby profile with usual order and home cafés" caption="A profile anyone can buy a coffee for (sample data)" />
+    <Shot src="/projects/passerby/how.jpg" alt="How it works page with a strip of café photographs" caption="How it works: posters in cafés, on the street, and personal QR codes" />
+    <Shot src="/projects/passerby/pitch.jpg" alt="Partner proposal page for café owners" caption="The partner pitch for café owners" />
+  </Gallery>
+  <p className="text-[12px] leading-[1.5] text-muted">Café photos in these screenshots are by other photographers and are placeholders. The idea for Passerby and the app are mine.</p>
+</Section>
+
+<Section n="04" title="Verification">
+  <p>When an app holds money, a mistake isn't a typo; it's someone's balance. The checks are built into the code:</p>
+  <ul>
+    <li><strong>No double credits.</strong> Each card payment can be credited only once, even if Stripe sends the same confirmation twice.</li>
+    <li><strong>No double spending.</strong> A redemption checks and deducts the balance in a single database step, so two scans at the same moment can't both succeed.</li>
+    <li><strong>A ledger for every movement.</strong> Every credit and redemption is recorded, and an admin reconciliation page compares money in against money out and flags anything that doesn't match.</li>
+    <li><strong>Codes that expire.</strong> The code a barista scans to redeem a coffee changes every 90 seconds, so a screenshot of it can't be reused.</li>
+    <li><strong>Limits.</strong> Balances are capped at $150.</li>
+  </ul>
+</Section>
+
+<Section n="05" title="Results">
+  <p>The site is live. It covers giving at a café or to a specific person, sign-up and profiles, the coffee wallet and redemption, café check-ins ("Who's here"), Stripe Connect payouts to cafés, and a café portal with sales, customers, payouts and settings. It has been through several full redesigns, the latest built around film photography.</p>
+</Section>
+
+<Section n="06" title="Legal & ethical considerations">
+  <ul>
+    <li><strong>Payments.</strong> Card details are handled by Stripe and never reach Passerby's servers. Cafés are paid through their own Stripe accounts.</li>
+    <li><strong>Privacy.</strong> Profile photos are never shown on public pages. They're visible only to people checked in at the same café and to that café's staff, through links that expire after an hour.</li>
+    <li><strong>Photo credits.</strong> The café photos on the live site were taken by other photographers, not by me. I'm using them as placeholders for now. Naming the photographer is not the same as having permission to use the photo, so I plan to replace them with licensed photos or my own. The idea and the app are my own work.</li>
+    <li><strong>Open questions.</strong> Whether prepaid coffee balances fall under state gift-card and unclaimed-property rules, and how holding funds before a café is paid fits money-transmission rules. These need review before a wider launch.</li>
+  </ul>
+</Section>
+
+<Section n="07" title="Reflection">
+  <p>The ground rules mattered more than the prompts. Telling Claude Code exactly which code it could not touch let me redesign the whole site several times without risking the payment logic.</p>
+  <p>Building with real money also changed how I think about checking AI-written code. Anything that moves money got its own small, reviewed change and a way to reconcile the result afterwards.</p>
+</Section>

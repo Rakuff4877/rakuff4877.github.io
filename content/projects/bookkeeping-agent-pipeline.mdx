@@ -1,0 +1,131 @@
+---
+title: "Bookkeeping Agent Pipeline"
+number: "03"
+summary: "A chain of Claude agents for my bookkeeping practice that takes a new client from a consultation transcript to a QuickBooks-ready chart of accounts, categorized transactions and bank rules, with my sign-off required at every stage."
+date: "2026"
+tags: ["Multi-Agent Workflow", "Prompt Design", "Verification"]
+tools: ["Claude", "Google Drive", "QuickBooks Online", "Python"]
+featured: false
+section: main
+cover: "/projects/bookkeeping-agent-pipeline/cover.svg"
+---
+
+<Section n="01" title="Overview">
+  <p>RaphaBookkeeping is my Maryland bookkeeping and tax practice. I built it so that AI agents do the first draft of the repetitive work: intake analysis, building the chart of accounts, and categorizing transactions. I review and approve each step before the next one starts.</p>
+  <p>Each agent does one job. It reads its input from a fixed folder in Google Drive, writes its output to another, and the next agent picks up from there. Nothing reaches a client's QuickBooks file until I approve it.</p>
+</Section>
+
+<Section n="02" title="Problem">
+  <p>Bookkeeping cleanup is repetitive, but it is full of judgment calls: whether a charge is personal, how an upfront deposit should be recorded, whether a piece of equipment should be capitalized. Doing it all by hand for every client doesn't scale. Pasting a bank statement into a chatbot gives confident categories with no trail showing why.</p>
+  <p>I wanted a process I could reuse with every client, where the AI drafts each step against that client's own facts and I sign off before anything moves forward.</p>
+</Section>
+
+<Section n="03" title="AI tools & workflow">
+  <p>The agents run in a fixed order, and each one's output becomes the next one's input. Google Drive is the system of record, so every intermediate file can be opened, checked and run again.</p>
+  <Steps>
+    <li><span><strong>Client template.</strong> Each new client gets a copy of a template folder with ten numbered stage folders, set up so every agent knows where to read and write. The folder map is below.</span></li>
+    <li><span><strong>Intake Analysis Agent.</strong> Reads the consultation transcript and writes two things: an intake summary for me (revenue streams, expense structure, balance sheet needs and open questions) and a structured data file for the next agent. For a media production client, it identified five revenue streams and flagged that a 50% upfront deposit needed customer-deposit tracking.</span></li>
+    <li><span><strong>COA Builder Agent.</strong> Reads the structured intake and builds a custom chart of accounts as a QuickBooks import file, along with a client-specific categorization rules document. For the production client, that meant 50 accounts, including job-costing, fixed asset and loan accounts.</span></li>
+    <li><span><strong>Categorization Agent.</strong> Runs bank and credit card statements against the client's chart of accounts and rules. Anything personal, unfamiliar or unclear is flagged for review instead of guessed. What the client tells me goes back into the rules. For example, one client explained in a voice memo that "Apple" lines were Apple Pay purchases at other merchants, not Apple purchases.</span></li>
+    <li><span><strong>QuickBooks bank rules.</strong> Approved categories become keyword-level bank rules in QuickBooks' own import format (186 rules for one client), so future transactions are categorized as they come in.</span></li>
+  </Steps>
+</Section>
+
+<Section n="04" title="Folder architecture">
+  <p>Each folder exists to feed an agent or hold what an agent wrote. A new client starts as a copy of a template, renamed <code>{"[ClientName]_[YYYY]"}</code> and worked through in order from 00 to 09. Every main folder holds a guide document saying what belongs there and which agent touches it.</p>
+  <FolderMap>
+    <Folder name="00_Admin" note="engagement letter, pricing, ID" />
+    <Folder name="01_Intake" note="Transcripts · Intake_Notes" agent="Intake Agent" dir="in" />
+    <Folder sub name="Intake_Summaries · Structured_Data" agent="Intake Agent" dir="out" />
+    <Folder name="02_Accounting_System" note="Chart_of_Accounts · Client_Rules · Drafts" agent="COA Builder" dir="out" />
+    <Folder name="02_Raw_Documents" note="bank, card, Stripe, PayPal, Shopify, receipts" />
+    <Folder name="03_AI_Processing" note="the review track" />
+    <Folder sub name="01_Input_Raw_CSVs · 02_Client_Rules" agent="Categorization Agent" dir="in" />
+    <Folder sub name="03_AI_Output_Categorized" agent="Categorization Agent" dir="out" />
+    <Folder sub name="04_Review_Ready · 05_Final_Approved" gate="my review gates" />
+    <Folder name="03_Transactions" note="normalized → categorized → QB upload · Review_Required" />
+    <Folder name="04_Reconciliations" note="inputs, QBO reports, issues flagged" />
+    <Folder name="05_Journal_Entries" note="Proposed → Approved → Posted" />
+    <Folder name="06_QuickBooks" note="exports, uploads, backups" />
+    <Folder name="07_Reports · 08_Tax · 09_Communication" note="P&L, CPA package, follow-ups" />
+  </FolderMap>
+  <p>The numbers follow the work. Onboarding runs 00 → 01 → 02. Each month's statements go from raw documents through the review track in 03_AI_Processing, then to QuickBooks, reconciliation, journal entries, reports and the client. At year-end, reports feed the tax folder and the CPA handoff.</p>
+  <ul>
+    <li><strong>The review track is a set of folders.</strong> A file moves from input to agent output, to Review Ready after my review, to Final Approved. Only Final Approved files go to QuickBooks, so what is waiting on me is visible just by opening the folder.</li>
+    <li><strong>Fixed file names.</strong> Agents look for <code>{"Final_COA_Import.csv"}</code>, always the current approved chart of accounts, while older versions are kept as <code>{"[Client]_COA_v1_[date].csv"}</code>. Monthly files follow patterns like <code>{"[YYYY-MM]_[Bank]_[AccountType].csv"}</code> and <code>{"[YYYY-MM]_qb_bank_feed.csv"}</code>.</li>
+    <li><strong>Drafts are never deleted.</strong> Earlier chart-of-accounts drafts move to Drafts, so if a client asks why an account exists, the history is there.</li>
+    <li><strong>Agents navigate by folder ID.</strong> Names drift and searches by name failed in deep folders, so agents find each folder by its Drive ID.</li>
+  </ul>
+</Section>
+
+<Section n="05" title="How client rules are built">
+  <p>The rules document is what makes categorization specific to the client rather than generic. It lives in <code>{"Client_Rules"}</code>, and a copy sits in the review track so the Categorization Agent always reads the version I approved.</p>
+  <Steps>
+    <li><span><strong>First draft from intake.</strong> The COA Builder writes the rules alongside the chart of accounts, using what the client said in the consultation: their vendors, how they get paid, their loans and cards, and what is personal.</span></li>
+    <li><span><strong>Grouped by the kind of decision.</strong> Vendor rules, liability payments, loan splits, fixed assets, payroll, and a section saying when to flag a transaction instead of categorizing it.</span></li>
+    <li><span><strong>Pointed at real account numbers.</strong> Once I have the client's live QuickBooks chart of accounts, every rule is rewritten to use its actual account numbers.</span></li>
+    <li><span><strong>Updated with what the client tells me.</strong> Statement descriptions are often misleading. A client's voice memo explained that "Apple" lines were Apple Pay purchases at other merchants and that "Internet Thank You" lines were card payments, not an internet bill. Both became rules.</span></li>
+    <li><span><strong>Turned into QuickBooks bank rules.</strong> Once categories are approved, each vendor rule becomes a QuickBooks rule with a name, conditions (money in or out, and what the description contains) and outputs (category, payee, and whether to auto-post). QuickBooks stores these in its own encoded format, so I build the file from a rules export the client makes from their own account, and I test a few rules before generating the full set.</span></li>
+  </Steps>
+  <Excerpt
+    caption="An illustrative excerpt of a rules document. Vendors are generic and account names are simplified."
+    text={`
+|VENDOR RULES
+|  ADOBE / FRAME.IO / DROPBOX  → Software Subscriptions
+|  [EQUIPMENT RENTAL CO]       → COGS – Equipment Rental
+|  "APPLE" on card statement   → Apple Pay at another merchant;
+|                                categorize by the merchant
+|
+|LIABILITY PAYMENTS
+|  Card payment / "INTERNET THANK YOU"
+|                              → reduces Credit Card liability,
+|                                never an expense
+|
+|LOAN PAYMENTS
+|  Monthly loan payment        → split: interest → Interest Expense,
+|                                principal → Loan Payable
+|
+|FIXED ASSETS
+|  Equipment over $2,500       → capitalize to Fixed Assets
+|  Equipment under $2,500      → flag for CPA
+|
+|FLAG FOR REVIEW
+|  Personal or non-business    → Owner's Draw + flag
+|  Vendor not seen before      → flag to write a new rule
+|  No clear description        → Needs Review
+|  Sales tax collected         → flag for CPA`}
+  />
+</Section>
+
+<Section n="06" title="Verification">
+  <p>Review is built into the structure of the work rather than left to a final read-through:</p>
+  <ul>
+    <li><strong>Stage gates.</strong> Every transaction batch moves from Input to AI Output to Review Ready to Final Approved. Journal entries move from Proposed to Approved to Posted. An agent can propose, but it can't post.</li>
+    <li><strong>Flags, not guesses.</strong> Personal-looking charges, new vendors and transactions without a clear description are flagged for review. Questions that need a CPA, such as depreciation method, sales tax and the capitalization threshold, are marked for the CPA rather than decided by the model.</li>
+    <li><strong>Checking the input.</strong> One statement export turned out to be missing 31 transactions. Review caught it, and the whole batch was re-categorized from the complete file.</li>
+    <li><strong>Building against the real system.</strong> When a client shared their live QuickBooks chart of accounts, I rebuilt all categorization against their actual account numbers rather than my template. Import files follow QuickBooks' exact account type names and leave out the system accounts every company file already has.</li>
+    <li><strong>Testing small first.</strong> The first bank rules file failed to import because its layout was guessed. I rebuilt it from a rules file the client exported from QuickBooks, and I now test a few rules before generating the full set.</li>
+  </ul>
+</Section>
+
+<Section n="07" title="Results">
+  <p>Two clients have gone through the full pipeline:</p>
+  <ul>
+    <li>A media production company: intake, a custom chart of accounts, bank and credit card categorization, and QuickBooks bank rules</li>
+    <li>A Shopify-based fitness e-commerce brand: intake, chart of accounts and categorization</li>
+  </ul>
+  <p>A third client has been set up from the template. The template folder, engagement letter and pricing documents are reused with each new client, so onboarding starts from a working structure instead of a blank page.</p>
+</Section>
+
+<Section n="08" title="Legal & ethical considerations">
+  <ul>
+    <li><strong>Confidentiality.</strong> Client files stay in the practice's Google Drive. This write-up uses no client names, statements or figures that could identify a client.</li>
+    <li><strong>Professional judgment.</strong> The agents propose and I approve. Tax-sensitive questions such as entity type, accounting method, depreciation and sales tax stay open as flags until the client or their CPA confirms them. They are never assumed.</li>
+    <li><strong>Open questions.</strong> Whether client consent to AI-assisted processing should be written into the engagement letter, and when § 7216's limits on using tax return information apply if an engagement extends to return preparation.</li>
+  </ul>
+</Section>
+
+<Section n="09" title="Reflection">
+  <p>Narrow agents that hand off files worked better than one large prompt. When something went wrong, I could see which step caused it and run just that step again.</p>
+  <p>I also learned to take formats from the target system instead of guessing them, and that the plumbing matters as much as the prompts. Google Drive quietly converted uploaded CSV and text files into Sheets and Docs, which broke the next agent until I turned conversion off.</p>
+</Section>

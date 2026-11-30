@@ -1,0 +1,81 @@
+---
+title: "Tax Memo Tool"
+number: "01"
+summary: "A local app that takes client documents all the way to a signed-off file memo and client letter, where every fact points to a source document and every statement of law points to the actual text of the Internal Revenue Code or Treasury regulations."
+date: "Fall 2026"
+tags: ["Tax Research", "Prompt Design", "Verification"]
+tools: ["Claude API", "Python / FastAPI", "React", "SQLite"]
+featured: true
+section: main
+thumbnail: "/projects/tax-memo-tool/issue.jpg"
+cover: "/projects/tax-memo-tool/issue.jpg"
+video: "/projects/tax-memo-tool/walkthrough.mp4"
+chapters:
+  - "0:00 Docket"
+  - "0:07 Clients"
+  - "0:14 The matter"
+  - "0:28 Facts & chronology"
+  - "1:03 Issues"
+  - "2:20 Law Library"
+  - "2:27 Issue Library"
+  - "2:48 Cases & rulings"
+  - "3:09 Help"
+---
+
+<Section n="01" title="Overview">
+  <p>A tool for an individual income tax practice that runs entirely on my own computer. It takes a client's documents and facts, spots the tax issues they raise, and drafts an analysis in rule, application, counterargument and conclusion form. It then assembles a footnoted file memo and a plain-English client letter, exported to Word.</p>
+  <p>It is a legal-analysis tool, not a tax calculator. The attorney stays in charge: nothing moves to the next stage without an approval checkpoint.</p>
+</Section>
+
+<Section n="02" title="Problem">
+  <p>A general-purpose chatbot will happily write a tax memo, but it works from memory. It can cite a Code section that was amended, misquote a regulation, or state a fact the client never gave. In tax work, any one of those is a malpractice risk, and checking a confident draft line by line takes almost as long as writing it.</p>
+  <p>I wanted a tool where the AI does the drafting but cannot assert anything it can't point to: every fact traced to a passage in a client document, and every statement of law traced to the actual text in force for that tax year.</p>
+</Section>
+
+<Section n="03" title="AI tools & workflow">
+  <p>Claude does three narrow jobs: pulling facts from documents, wording the issues, and drafting the analysis. Ordinary code handles everything else. Each step saves its work to a file, so I can inspect any step and run it again.</p>
+  <Steps>
+    <li><span><strong>Law Library.</strong> Downloads the Internal Revenue Code and the Treasury Regulations for the current year and the four years before it. Each provision is stored separately, so the tool can cite down to the exact subsection, such as § 121(b)(2)(A). It warns when the stored law is out of date.</span></li>
+    <li><span><strong>Intake.</strong> Documents are split into numbered passages, names and other identifying details are removed, and Claude extracts facts. Each fact must cite the passage it came from. <em>Checkpoint 1: I approve the fact sheet.</em></span></li>
+    <li><span><strong>Issue spotting.</strong> 34 issue files (§ 121, § 1031, § 469, § 1014/1015 basis, § 6662 and more) each hold fixed rules for when that issue comes up. The rules decide which issues apply; Claude only drafts the Questions Presented. <em>Checkpoint 2.</em></span></li>
+    <li><span><strong>Analysis.</strong> For each issue, the tool builds an "authority packet": the specific Code, regulation and case passages that apply. The packet is the only law Claude may use. It proposes a confidence level (will, should, more likely than not…), and I set the final one. <em>Checkpoint 3.</em></span></li>
+    <li><span><strong>Memo and letter.</strong> Ordinary code assembles the memo from the approved analysis, so the AI writes nothing new at this stage: Issues, Conclusion, Facts, Analysis, Items for Review, with Bluebook footnotes generated from the authority packets. Claude drafts the client letter from the conclusions only, and every paragraph must map to a conclusion. Both export to Word. <em>Checkpoint 4: sign-off.</em></span></li>
+  </Steps>
+  <Gallery>
+    <Shot src="/projects/tax-memo-tool/facts.jpg" alt="Fact sheet beside the client's fact pattern, split into numbered passages" caption="Facts: every fact is checked against the passage it cites" />
+    <Shot src="/projects/tax-memo-tool/chronology.jpg" alt="Chronology view with dated events and an undated tray" caption="Chronology: the memo states the facts in this order" />
+    <Shot src="/projects/tax-memo-tool/library.jpg" alt="Issue Library listing issue files with reviewed and draft badges" caption="Issue Library: one rule file per issue, reviewed before it's relied on" />
+    <Shot src="/projects/tax-memo-tool/help.jpg" alt="Law Library with the built-in help panel open" caption="Law Library with the built-in help explaining each stage" />
+  </Gallery>
+</Section>
+
+<Section n="04" title="Verification">
+  <p>Verification is built into the code rather than left to a final read-through:</p>
+  <ul>
+    <li>Each extracted fact is checked against the text of the passage it cites. Conflicts between documents are flagged for me to resolve.</li>
+    <li>A statement of law with no supporting passage in the authority packet <strong>blocks approval</strong>. So does any quotation of four or more words that doesn't match the source word for word.</li>
+    <li>Regulation citations that can't be tied to an exact paragraph are marked approximate, case citations without a page number are flagged, and a "should" conclusion that faces contrary authority is sent back for review.</li>
+    <li>The client letter can't be signed off if any conclusion is left uncovered or any paragraph has no conclusion behind it. Cited law, speculation and wording stronger than the confidence level are flagged for review.</li>
+    <li>Sign-off is blocked until every footnoted citation has been checked and the attorney confirms the memo meets the IRS's standards for written tax advice (Circular 230 § 10.37).</li>
+    <li>Automated tests confirm that every source cited in the issue files exists in the stored law, and that test names and ID numbers hidden in sample documents are always removed before anything reaches the AI.</li>
+  </ul>
+</Section>
+
+<Section n="05" title="Results">
+  <p>All five stages are built: the law library, intake with cited facts, issue spotting, analysis, and the memo and client letter with Word export and sign-off, plus a case chronology tool. Next is a set of known-answer tests built from federal income tax hypotheticals.</p>
+  <p>The walkthrough above runs a fictional practice hypothetical, not a client matter: a taxpayer whose earned income credit was disallowed because of disability retirement payments, with a notice of deficiency and a Tax Court petition. It shows the docket, the fact sheet and chronology, the ten issues the rules spotted, and the law and issue libraries.</p>
+</Section>
+
+<Section n="06" title="Legal & ethical considerations">
+  <ul>
+    <li><strong>Confidentiality.</strong> Everything stays on my machine. Names, SSNs, account numbers, addresses and dates of birth are replaced with placeholders before any text is sent to the model, and a guard refuses the call if an identifier slips through.</li>
+    <li><strong>Accuracy.</strong> The model never works from memory. Law comes only from stored primary sources, as of the tax year in question.</li>
+    <li><strong>Professional judgment.</strong> The model proposes and the attorney decides, at every checkpoint. The model's original draft and confidence level are kept beside the attorney's edits.</li>
+    <li><strong>Open questions.</strong> Whether § 7216 (which limits disclosure of tax return information) requires client consent, and how Model Rule 1.6(c) and ABA Formal Opinion 512 bear on AI-assisted drafting, are flagged for supervising-attorney review before any real client data is used.</li>
+  </ul>
+</Section>
+
+<Section n="07" title="Reflection">
+  <p>The early versions included tax calculators for gain, basis, depreciation and penalties. I removed them, because the value I wanted was in the legal reasoning, and every calculator added inputs that had to be sourced and defended.</p>
+  <p>I also learned to put effort where review actually happens. After the first live intake run produced 81 facts with 18 conflicts, I decided intake only needed to be good enough, since I review every fact anyway. The hard guarantees went into the analysis stage instead, where an unsupported sentence would end up in front of a client.</p>
+</Section>

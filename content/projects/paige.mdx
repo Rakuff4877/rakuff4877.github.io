@@ -1,0 +1,74 @@
+---
+title: "Paige"
+number: "05"
+summary: "A reading platform built around Paige, an AI literary companion you can chat with, talk to out loud, or read aloud to, plus Claude-powered recommendations and book clubs."
+date: "2026"
+tags: ["Product Build", "Prompt Design"]
+tools: ["Claude API", "Web Speech API", "React", "Node.js / Express", "PostgreSQL"]
+featured: true
+section: other
+thumbnail: "/projects/paige/home.jpg"
+cover: "/projects/paige/home.jpg"
+video: "/projects/paige/walkthrough.mp4"
+chapters:
+  - "0:00 Home"
+  - "0:15 Library"
+  - "0:45 Ask Paige"
+  - "1:45 Book clubs"
+  - "2:00 Picked for you"
+  - "2:30 Talk to Paige"
+  - "3:30 Read to Paige"
+---
+
+<Section n="01" title="Overview">
+  <p>A reading website, built end to end, for finding books, tracking your reading and running book clubs. At its centre is Paige, an AI companion who talks about books like a well-read friend at an independent bookshop. You can type to her, talk to her out loud, or read a passage aloud and have her lead a discussion.</p>
+  <p>It's outside law and tax, but it's where I learned to ship a complete AI product: user accounts, a database, replies that appear as they're written, voice, and AI features that have to behave every time.</p>
+</Section>
+
+<Section n="02" title="Problem">
+  <p>Book apps mostly recommend by genre and star rating, so they miss <em>why</em> someone loved a book: its mood, its pace, its themes. They also stop at the recommendation. I wanted recommendations that explain themselves, and a companion that stays with you while you read.</p>
+</Section>
+
+<Section n="03" title="AI tools & workflow">
+  <p>Claude handles four jobs. Each one has a tightly scoped prompt and a fixed output format.</p>
+  <Steps>
+    <li><span><strong>Tagging.</strong> Claude reads each book's description and assigns mood, theme and pace tags. It may only choose from a fixed list, so the catalog filters stay consistent.</span></li>
+    <li><span><strong>Picked for you.</strong> Code first narrows the catalog to 40 candidates using the reader's genres and history. Claude then picks up to 8 and writes a short "Why Paige picked it" reason for each.</span></li>
+    <li><span><strong>Ask Paige / Talk to Paige.</strong> A chat where replies appear as they're written, guided by instructions that set Paige's personality and by details of the book you're reading. With voice on, the browser transcribes what you say, and Paige's reply is spoken sentence by sentence as it arrives, in one of three voices (Meditative, Warm, Grounded).</span></li>
+    <li><span><strong>Read to Paige.</strong> Pick a book, read a passage aloud, and Paige responds with two discussion questions about what you just read.</span></li>
+  </Steps>
+  <Gallery>
+    <Shot src="/projects/paige/library.jpg" alt="Paige library page with genre filters and book covers" caption="Library with genre, mood and pace filters" />
+    <Shot src="/projects/paige/picks.jpg" alt="Picked for you page showing recommendations with reasons" caption="Every recommendation comes with a reason" />
+    <Shot src="/projects/paige/talk.jpg" alt="Talk to Paige voice chat about The Alchemist" caption="Talk to Paige: voice chat about the book you're reading" />
+    <Shot src="/projects/paige/read.jpg" alt="Read to Paige session showing discussion questions" caption="Read to Paige: discussion questions on a passage read aloud" />
+  </Gallery>
+</Section>
+
+<Section n="04" title="Verification">
+  <p>The same principle as my legal tools, at lower stakes: constrain the model, then check its output in code.</p>
+  <ul>
+    <li>Recommendations must come back in a fixed, machine-readable format. Any book the model returns that isn't on the candidate list is dropped, so Paige can't recommend a book that doesn't exist.</li>
+    <li>Tags that aren't on the fixed list are rejected.</li>
+    <li>Paige is told to say when she isn't sure, and to use web search only for specific facts such as publication history or awards, never for opinions she can form herself.</li>
+    <li>Recommendations are saved and only regenerated when the reader asks, so they stay stable and easy to review.</li>
+  </ul>
+</Section>
+
+<Section n="05" title="Results">
+  <p>A working platform with sign-up and onboarding, a searchable catalog, reading lists and ratings, AI recommendations, voice chat, read-aloud sessions, book clubs with spoiler-protected discussion and scheduled sessions, reading streaks and badges, and a Claude-written weekly email digest. The walkthrough above shows it end to end.</p>
+</Section>
+
+<Section n="06" title="Legal & ethical considerations">
+  <ul>
+    <li><strong>Data minimisation.</strong> Only a reader's display name, tastes and reading history go into a prompt; email addresses and account details never do.</li>
+    <li><strong>Voice stays in the browser.</strong> Speech is transcribed and spoken by the browser's built-in speech tools. Only the resulting text is sent to Claude, and no audio is stored.</li>
+    <li><strong>Transparency.</strong> Each recommendation shows its AI-written reason, so readers can see why a book was suggested and judge it for themselves.</li>
+    <li><strong>Copyright.</strong> Book data comes from Open Library's public catalog, and Paige discusses books rather than reproducing their text.</li>
+  </ul>
+</Section>
+
+<Section n="07" title="Reflection">
+  <p>Letting code shortlist candidates and having Claude choose among them gave better and cheaper results than asking it to recommend from the whole catalog, and it made a made-up pick impossible. I now use the same "rules decide, model explains" split for issue spotting in my Tax Memo Tool.</p>
+  <p>Voice taught me that speed is part of the design: speaking each sentence as it arrives, rather than waiting for the full reply, is what makes Paige feel like a conversation.</p>
+</Section>
