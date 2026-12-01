@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { Excerpt, Folder, FolderMap, Gallery, Placeholder, Section, Shot, Steps } from "@/components/CaseSection";
+import { Excerpt, Folder, FolderMap, Gallery, PhoneShot, Placeholder, Section, Shot, Steps } from "@/components/CaseSection";
 import { ArrowLeft, ArrowUpRight } from "@/components/icons";
 import { getProject, getProjects } from "@/lib/projects";
 
@@ -109,6 +109,7 @@ export default async function ProjectPage({ params }: Params) {
           components={{
             Section,
             Steps,
+            PhoneShot,
             Placeholder,
             Gallery,
             Shot,

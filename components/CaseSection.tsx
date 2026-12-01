@@ -34,6 +34,18 @@ export function Shot({ src, alt, caption }: { src: string; alt: string; caption?
   );
 }
 
+/** A single phone screenshot, shown at phone size rather than full column width. */
+export function PhoneShot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  return (
+    <figure className="mt-5 max-w-[280px]">
+      <a href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[20px] border border-hairline">
+        <Image src={src} alt={alt} width={640} height={1387} sizes="280px" className="h-auto w-full" />
+      </a>
+      {caption && <figcaption className="mt-1.5 text-[12px] leading-[1.4] text-muted">{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export function Placeholder({ children }: { children: ReactNode }) {
   return <p className="text-muted">[ {children} ]</p>;
 }
