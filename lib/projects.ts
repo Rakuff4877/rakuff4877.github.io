@@ -5,7 +5,10 @@ import matter from "gray-matter";
 export type ProjectMeta = {
   slug: string;
   title: string;
-  number: string;
+  /** Entry number shown on cards (only the numbered portfolio entries have one). */
+  number?: string;
+  /** Sort position across all projects. */
+  order: number;
   summary: string;
   date: string;
   tags: string[];
@@ -46,7 +49,7 @@ export function getProjects(): Project[] {
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".mdx"))
     .map(read)
-    .sort((a, b) => a.number.localeCompare(b.number));
+    .sort((a, b) => a.order - b.order);
 }
 
 export function getProject(slug: string): Project | undefined {

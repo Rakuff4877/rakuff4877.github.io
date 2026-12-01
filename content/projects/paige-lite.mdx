@@ -1,56 +1,49 @@
 ---
 title: "Paige Lite"
-number: "07"
-summary: "A phone-friendly book matcher and reading tracker that runs on fixed, visible rules instead of AI, so every recommendation shows exactly how it was scored."
+number: "3"
+order: 3
+summary: "A simple phone app for everyday readers that tracks books and celebrates small wins with a daily reading streak."
 date: "Fall 2026"
 tags: ["Product Build", "Rule-Based Design", "Transparency"]
 tools: ["Claude Code", "HTML / CSS / JavaScript", "GitHub Pages"]
-featured: false
+featured: true
 section: other
 thumbnail: "/projects/paige-lite/cover.jpg"
 cover: "/projects/paige-lite/cover.jpg"
 ---
 
 <Section n="01" title="Overview">
-  <p>A small, installable reading companion based on my larger Paige platform. A three-question quiz (genre, mood, pace) matches you to books from a built-in library of 41 titles. A shelf tracks what you want to read, are reading and have finished, with 1–10 ratings. A streak tab logs pages read each day and charts the last 14 days.</p>
-  <p>I built it with Claude Code for Project 2 of my AI &amp; Legal Reasoning course. The rules were one <code>index.html</code> file, no AI service, no logins and no secret keys.</p>
+  <p>A simple phone app for everyday readers that tracks books and celebrates small wins with a daily reading streak.</p>
+  <p>It installs on the phone, works offline and keeps all data on the phone. It uses fixed rules, not AI.</p>
   <LinkButton primary href="https://rakuff4877.github.io/paige/" label="Open the live app" />
   <LinkButton href="https://github.com/Rakuff4877/paige" label="View the code on GitHub" />
 </Section>
 
-<Section n="02" title="Problem">
-  <p>The full Paige uses Claude to pick books, which works well but can't fully explain itself. For this version I wanted the opposite: recommendations driven by rules I can read and check, the way a legal test is applied element by element.</p>
-</Section>
-
-<Section n="03" title="AI tools & workflow">
-  <p>Claude Code wrote the app; there is no AI inside it. Each session I asked for a plan first and approved it before any code was written.</p>
+<Section n="02" title="How it works">
+  <p>Three tabs:</p>
   <Steps>
-    <li><span><strong>Session 1.</strong> Turned the full Paige into a single page with Match, Shelf and Streak tabs, kept its retro poster look, and set it up to work offline.</span></li>
-    <li><span><strong>Session 2.</strong> Added a 14-day pages-per-day bar chart drawn in plain HTML and CSS, with no chart library, so it still works offline.</span></li>
-    <li><span><strong>Session 3.</strong> Before changing anything, had Claude Code explain exactly how matching scored books. That surfaced two problems, which I fixed (see Verification). Then added point breakdowns and 1–10 ratings.</span></li>
+    <li><span><strong>Shelf.</strong> Track books as want to read, reading or finished.</span></li>
+    <li><span><strong>Streak.</strong> A daily pages bar chart, with the current and best streak.</span></li>
+    <li><span><strong>Match.</strong> Find the next book from a three-question quiz.</span></li>
   </Steps>
+  <Placeholder>Streak tab screenshot</Placeholder>
 </Section>
 
-<Section n="04" title="Verification">
-  <p>Asking Claude Code to explain the scoring before touching it turned up two flaws in its own first version:</p>
+<Section n="03" title="Testing">
   <ul>
-    <li><strong>Hidden ties.</strong> Six books tied for sixth place on one quiz, and only one was shown, purely because its title came first alphabetically. Now every book tied with sixth place is shown (up to 10), with a note when any are left out.</li>
-    <li><strong>Unequal answers scoring the same.</strong> With genre +3, mood +2 and pace +1, a book matching only the genre tied with one matching mood and pace. New weights (+4, +2, +1) give every combination its own score.</li>
-  </ul>
-  <p>Each result now shows its breakdown, for example "Genre: Mystery +4 · Mood: Funny +2 · Pace: Fast +1 = 7 points". The "How matching works" note is built from the same values the code uses, so it can't drift from the real rules. I tested every change on a separate local copy with sample data, including edge cases, and at 320px and 375px phone widths.</p>
-</Section>
-
-<Section n="05" title="Results">
-  <p>A working app I use on my phone, installable to the home screen and usable in airplane mode. It's published free on GitHub Pages and updates whenever I push a change.</p>
-</Section>
-
-<Section n="06" title="Legal & ethical considerations">
-  <ul>
-    <li><strong>Privacy by design.</strong> Everything is stored only in the phone's browser. There are no accounts, nothing is sent to a server, and no personal data leaves the device.</li>
-    <li><strong>Explainability.</strong> Every recommendation shows the exact points behind it, so a reader can check why a book was suggested.</li>
+    <li>I used it on four days, logged 25 pages and confirmed the chart, the total and the streak matched.</li>
+    <li>Big Little Lies scores 7 of 7 for Mystery + Funny + Fast (genre +4, mood +2, pace +1).</li>
+    <li>A classmate installed and used it.</li>
   </ul>
 </Section>
 
-<Section n="07" title="Reflection">
-  <p>Making the tool explain its own rules was the most useful step. The bugs weren't visible from the results alone; they only showed up once the scoring was written out in plain English, which is the same reason I write out my reasoning before comparing it with a model's.</p>
+<Section n="04" title="Revisions">
+  <ul>
+    <li>Added a pages-per-day bar chart.</li>
+    <li>Raised the genre weight, showed tied books, added a point breakdown and added a 1 to 10 rating.</li>
+  </ul>
+</Section>
+
+<Section n="05" title="Limits">
+  <p>Claude Code designed the icon, chose six matches and set the first weights on its own. I had it explain the scoring and set the weights myself.</p>
 </Section>

@@ -24,8 +24,8 @@ export function ProjectCard({ project, showSummary = false }: { project: Project
           <span className="absolute inset-0 grid place-items-center text-[12px] text-muted">[ thumbnail ]</span>
         )}
       </div>
-      <p className="mt-3 text-[11px] font-medium text-muted">{project.number}</p>
-      <h3 className="mt-0.5 text-[17px] font-semibold tracking-[-0.01em] text-ink underline-offset-4 group-hover:underline">
+      {project.number && <p className="mt-3 text-[11px] font-medium text-muted">{project.number}</p>}
+      <h3 className={`${project.number ? "mt-0.5" : "mt-3"} text-[17px] font-semibold tracking-[-0.01em] text-ink underline-offset-4 group-hover:underline`}>
         {project.cardTitle ?? project.title}
       </h3>
       {showSummary && <p className="mt-1.5 text-[14px] leading-[1.5] text-body">{project.summary}</p>}

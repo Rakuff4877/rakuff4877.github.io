@@ -1,6 +1,7 @@
 ---
 title: "Corporate Taxation Weekly Briefing"
-number: "02"
+number: "1"
+order: 1
 summary: "A scheduled Claude task that writes a weekly briefing on corporate tax developments for deal lawyers, where every item links to its source and anything unconfirmed is flagged."
 date: "Fall 2026"
 tags: ["Scheduled AI Task", "Tax Research", "Prompt Design", "Verification"]
@@ -27,7 +28,7 @@ pdf: "/projects/corporate-taxation-weekly-briefing/sample-briefing.pdf"
   <Steps>
     <li><span><strong>Scope and sources.</strong> I started with M&amp;A taxation alone. The first run turned up few items and hit paywalls and broken links, so I widened the scope to corporate tax and added more sources, including large law firms' client alerts.</span></li>
     <li><span><strong>Fixed format.</strong> No more than five items, and "a quiet week" when nothing significant happened rather than filler. Each item follows the same structure: headline, date, what happened, why it matters, source. Primary sources (statutes, regulations, court decisions and official guidance) are preferred, and secondary reporting is used to find or explain them.</span></li>
-    <li><span><strong>Revision between runs.</strong> I extended the window from 7 to 21 days and added a rule against repeating items unless there's an update. I dropped an "AI application" section that felt forced. Unverified notes now sit under the item they affect instead of in a box at the bottom.</span></li>
+    <li><span><strong>Revision between runs.</strong> The reporting window is seven days. I added a rule against repeating items unless there's an update. I dropped an "AI application" section that felt forced. Unverified notes now sit under the item they affect instead of in a box at the bottom.</span></li>
     <li><span><strong>Scheduled delivery.</strong> The task runs weekly and saves the briefing as a self-contained page, written to be read by someone else rather than as notes to myself.</span></li>
   </Steps>
 </Section>
@@ -35,25 +36,18 @@ pdf: "/projects/corporate-taxation-weekly-briefing/sample-briefing.pdf"
 <Section n="04" title="Verification">
   <p>I kept a verification log for every run. For each item I checked whether the link worked and supported what the briefing said, whether the date fell inside the window, and what was wrong or missing.</p>
   <ul>
-    <li>The log caught items dated outside the window on the first run, and a Tax Court opinion the task had read on a firm-hosted copy rather than the court's own page.</li>
+    <li>The log caught items dated outside the window on the first run, and a Tax Court memorandum whose date I could only confirm on a KPMG-hosted copy.</li>
     <li>In the earlier AI-and-law version, I checked an item on California SB 574 against the enacted bill text. The summary was accurate but left out the statute's definition of "personal identifying information." That taught me the briefing is a starting point, not a substitute for the source.</li>
     <li>The current briefing marks each item primary or secondary, with a reliability rating, and labels forecasts as opinion. A coverage note lists every source that wouldn't load, so a gap is visible rather than hidden.</li>
   </ul>
-  <p>My standard for "reliable enough" is that items are real developments, links lead to the actual source, and summaries keep the main point without adding or dropping anything material. Going forward, I spot-check one or two items a week against the primary source.</p>
+  <p>My standard for "reliable enough" is that items are real developments, links lead to the actual source, and summaries keep the main point without adding or dropping anything material. I check each item against a primary source before relying on it.</p>
 </Section>
 
 <Section n="05" title="Results">
-  <p>The latest run covers October 26 to November 15, 2026, with five items:</p>
-  <ul>
-    <li>Liberty Global getting more time to ask the Supreme Court to hear its $2.4 billion tax case</li>
-    <li>Treasury and the IRS's year-end report on the guidance they issued</li>
-    <li>Treasury's plan to withdraw most of the 2021 foreign tax credit rules, and the timing of revised corporate minimum tax rules</li>
-    <li>The 2027 legislative outlook after the election</li>
-    <li>More than 6,500 new Qualified Opportunity Zones</li>
-  </ul>
+  <p>I tested the task over four runs between September 30 and October 4, which produced 11 items. Every link worked and supported its item. Dates were the weaker result.</p>
   <p>Each item says what it means for deal structuring or diligence.</p>
   <PdfButton label="Sample briefing (PDF)" />
-  <LinkButton href="https://claude.ai/artifact/JDrtyexQEsR4hBTPfUP2ct" label="Live briefing" />
+  <LinkButton href="https://claude.ai/artifact/SKyK9XpVHcWdFqHNuNwaor" label="Live briefing" />
 </Section>
 
 <Section n="06" title="Legal & ethical considerations">

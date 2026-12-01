@@ -1,6 +1,7 @@
 ---
 title: "Tax Memo Tool"
-number: "01"
+number: "2"
+order: 2
 summary: "A local app that takes client documents all the way to a signed-off file memo and client letter, where every fact points to a source document and every statement of law points to the actual text of the Internal Revenue Code or Treasury regulations."
 date: "Fall 2026"
 tags: ["Tax Research", "Prompt Design", "Verification"]
@@ -24,7 +25,8 @@ chapters:
 
 <Section n="01" title="Overview">
   <p>A tool for an individual income tax practice that runs entirely on my own computer. It takes a client's documents and facts, spots the tax issues they raise, and drafts an analysis in rule, application, counterargument and conclusion form. It then assembles a footnoted file memo and a plain-English client letter, exported to Word.</p>
-  <p>It is a legal-analysis tool, not a tax calculator. The attorney stays in charge: nothing moves to the next stage without an approval checkpoint.</p>
+  <p>It is a legal-analysis tool, not a tax calculator. The work moves through five stages (intake, facts, issues, analysis, memo and letter), and I approve each stage before the next one starts.</p>
+  <LinkButton href="https://github.com/Rakuff4877/tax-memo-tool" label="See the code on GitHub" />
 </Section>
 
 <Section n="02" title="Problem">
@@ -35,11 +37,12 @@ chapters:
 <Section n="03" title="AI tools & workflow">
   <p>Claude does three narrow jobs: pulling facts from documents, wording the issues, and drafting the analysis. Ordinary code handles everything else. Each step saves its work to a file, so I can inspect any step and run it again.</p>
   <Steps>
-    <li><span><strong>Law Library.</strong> Downloads the Internal Revenue Code and the Treasury Regulations for the current year and the four years before it. Each provision is stored separately, so the tool can cite down to the exact subsection, such as § 121(b)(2)(A). It warns when the stored law is out of date.</span></li>
-    <li><span><strong>Intake.</strong> Documents are split into numbered passages, names and other identifying details are removed, and Claude extracts facts. Each fact must cite the passage it came from. <em>Checkpoint 1: I approve the fact sheet.</em></span></li>
-    <li><span><strong>Issue spotting.</strong> 34 issue files (§ 121, § 1031, § 469, § 1014/1015 basis, § 6662 and more) each hold fixed rules for when that issue comes up. The rules decide which issues apply; Claude only drafts the Questions Presented. <em>Checkpoint 2.</em></span></li>
-    <li><span><strong>Analysis.</strong> For each issue, the tool builds an "authority packet": the specific Code, regulation and case passages that apply. The packet is the only law Claude may use. It proposes a confidence level (will, should, more likely than not…), and I set the final one. <em>Checkpoint 3.</em></span></li>
-    <li><span><strong>Memo and letter.</strong> Ordinary code assembles the memo from the approved analysis, so the AI writes nothing new at this stage: Issues, Conclusion, Facts, Analysis, Items for Review, with Bluebook footnotes generated from the authority packets. Claude drafts the client letter from the conclusions only, and every paragraph must map to a conclusion. Both export to Word. <em>Checkpoint 4: sign-off.</em></span></li>
+    <li><span><strong>Before any matter: the Law Library.</strong> Downloads the Internal Revenue Code and the Treasury Regulations for the current year and the four years before it. Each provision is stored separately, so the tool can cite down to the exact subsection, such as § 121(b)(2)(A). It warns when the stored law is out of date.</span></li>
+    <li><span><strong>Stage 1: Intake.</strong> Documents are split into numbered passages, and names and ID numbers are replaced with placeholders before any text reaches Claude. <em>I approve this stage before the next starts.</em></span></li>
+    <li><span><strong>Stage 2: Facts.</strong> Claude extracts facts, and each fact must cite the passage it came from. <em>I approve the fact sheet.</em></span></li>
+    <li><span><strong>Stage 3: Issues.</strong> 34 issue files (§ 121, § 1031, § 469, § 1014/1015 basis, § 6662 and more) each hold fixed rules for when that issue comes up. The rules decide which issues apply; Claude only drafts the Questions Presented. <em>I approve the issues.</em></span></li>
+    <li><span><strong>Stage 4: Analysis.</strong> For each issue, the tool builds an "authority packet": the specific Code, regulation and case passages that apply. The packet is the only law Claude may use. It proposes a confidence level (will, should, more likely than not…), and I set the final one. <em>I approve the analysis.</em></span></li>
+    <li><span><strong>Stage 5: Memo and letter.</strong> Ordinary code assembles the memo from the approved analysis, so the AI writes nothing new at this stage: Issues, Conclusion, Facts, Analysis, Items for Review, with Bluebook footnotes generated from the authority packets. Claude drafts the client letter from the conclusions only, and every paragraph must map to a conclusion. Both export to Word. <em>I sign off.</em></span></li>
   </Steps>
   <Gallery>
     <Shot src="/projects/tax-memo-tool/facts.jpg" alt="Fact sheet beside the client's fact pattern, split into numbered passages" caption="Facts: every fact is checked against the passage it cites" />
@@ -62,15 +65,17 @@ chapters:
 </Section>
 
 <Section n="05" title="Results">
-  <p>All five stages are built: the law library, intake with cited facts, issue spotting, analysis, and the memo and client letter with Word export and sign-off, plus a case chronology tool. Next is a set of known-answer tests built from federal income tax hypotheticals.</p>
+  <p>All five stages are built (intake, facts, issues, analysis, and the memo and client letter with Word export and sign-off), along with the law library and a case chronology tool.</p>
+  <p><strong>Testing.</strong> I ran the tool on a practice hypothetical with 17 questions. On the first run it matched the answer on 10, was partly right on 6, wrong on none, and did not run one. After revision it matched 16 and was partly right on 1.</p>
+  <p><strong>What I changed.</strong> Testing turned up two problems. The title "Coach" was hidden as if it were a business name, and an unnamed brand printed as a raw placeholder 45 times. I fixed both, retested, and added six issue files and revised ten.</p>
   <p>The walkthrough above runs a fictional practice hypothetical, not a client matter: a taxpayer whose earned income credit was disallowed because of disability retirement payments, with a notice of deficiency and a Tax Court petition. It shows the docket, the fact sheet and chronology, the ten issues the rules spotted, and the law and issue libraries.</p>
 </Section>
 
 <Section n="06" title="Legal & ethical considerations">
   <ul>
-    <li><strong>Confidentiality.</strong> Everything stays on my machine. Names, SSNs, account numbers, addresses and dates of birth are replaced with placeholders before any text is sent to the model, and a guard refuses the call if an identifier slips through.</li>
-    <li><strong>Accuracy.</strong> The model never works from memory. Law comes only from stored primary sources, as of the tax year in question.</li>
-    <li><strong>Professional judgment.</strong> The model proposes and the attorney decides, at every checkpoint. The model's original draft and confidence level are kept beside the attorney's edits.</li>
+    <li><strong>Confidentiality.</strong> Everything stays on my machine. Names and ID numbers are replaced with placeholders before text reaches Claude, and a guard refuses the call if an identifier slips through.</li>
+    <li><strong>Accuracy.</strong> The model never works from memory. Law is cited to the stored Code or regulation text for that tax year.</li>
+    <li><strong>Professional judgment.</strong> The model proposes and the attorney decides, at every stage. The model's original draft and confidence level are kept beside the attorney's edits.</li>
     <li><strong>Open questions.</strong> Whether § 7216 (which limits disclosure of tax return information) requires client consent, and how Model Rule 1.6(c) and ABA Formal Opinion 512 bear on AI-assisted drafting, are flagged for supervising-attorney review before any real client data is used.</li>
   </ul>
 </Section>
