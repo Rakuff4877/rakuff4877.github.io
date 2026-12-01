@@ -4,7 +4,7 @@ order: 7
 summary: "A web app for buying a stranger a coffee: pay ahead at a local café, someone who has signed up there gets a free coffee, and the café is paid through Stripe when the drink is served."
 date: "2026"
 tags: ["Product Build", "Prompt Design"]
-tools: ["Claude Code", "Claude API", "Next.js", "Supabase", "Stripe Connect"]
+tools: ["Claude Code", "Claude", "Stripe payments"]
 featured: false
 section: other
 thumbnail: "/projects/passerby/home.jpg"
@@ -25,10 +25,10 @@ cover: "/projects/passerby/home.jpg"
 <Section n="03" title="AI tools & workflow">
   <p>I built Passerby with Claude Code, working from written plans rather than open-ended requests.</p>
   <Steps>
-    <li><span><strong>Design plan first.</strong> Each redesign started as a written plan: the look, the colours and type, every page in scope, and ground rules. The most important rule was that a redesign may change how pages look but must not touch payment, payout, webhook or reconciliation code.</span></li>
+    <li><span><strong>Design plan first.</strong> Each redesign started as a written plan: the look, the colours and type, every page in scope, and ground rules. The most important rule was that a redesign may change how pages look but must not touch the code that handles payments, payouts and record-keeping.</span></li>
     <li><span><strong>One phase per session.</strong> Each session began by having Claude Code read the plan and the existing code and propose a file-by-file plan before writing anything. Each phase was checked in the browser at desktop and phone widths before it was merged.</span></li>
     <li><span><strong>Features in small branches.</strong> Payments, café payouts, check-ins, profile photos and the café portal each went in as a separate pull request, so every change could be reviewed and rolled back on its own.</span></li>
-    <li><span><strong>Marketing content.</strong> A small script uses the Claude API with a written brand guide and post templates to draft a week of social posts: captions, art direction and image prompts. The drafts come to me for review; nothing posts automatically.</span></li>
+    <li><span><strong>Marketing content.</strong> A small program uses Claude with a written brand guide and post templates to draft a week of social posts: captions, art direction and image prompts. The drafts come to me for review; nothing posts automatically.</span></li>
   </Steps>
   <Gallery>
     <Shot src="/projects/passerby/give.jpg" alt="Give a coffee page with a list of partner cafés and a note form" caption="Give: pick a café, add a note, pay" />
@@ -43,7 +43,7 @@ cover: "/projects/passerby/home.jpg"
   <p>When an app holds money, a mistake isn't a typo; it's someone's balance. The checks are built into the code:</p>
   <ul>
     <li><strong>No double credits.</strong> Each card payment can be credited only once, even if Stripe sends the same confirmation twice.</li>
-    <li><strong>No double spending.</strong> A redemption checks and deducts the balance in a single database step, so two scans at the same moment can't both succeed.</li>
+    <li><strong>No double spending.</strong> A redemption checks and deducts the balance in one step, so two scans at the same moment can't both succeed.</li>
     <li><strong>A ledger for every movement.</strong> Every credit and redemption is recorded, and an admin reconciliation page compares money in against money out and flags anything that doesn't match.</li>
     <li><strong>Codes that expire.</strong> The code a barista scans to redeem a coffee changes every 90 seconds, so a screenshot of it can't be reused.</li>
     <li><strong>Limits.</strong> Balances are capped at $150.</li>

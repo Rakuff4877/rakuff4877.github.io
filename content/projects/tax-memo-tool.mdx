@@ -5,7 +5,7 @@ order: 2
 summary: "A local app that takes client documents all the way to a signed-off file memo and client letter, where every fact points to a source document and every statement of law points to the actual text of the Internal Revenue Code or Treasury regulations."
 date: "Fall 2026"
 tags: ["Tax Research", "Prompt Design", "Verification"]
-tools: ["Claude API", "Python / FastAPI", "React", "SQLite"]
+tools: ["Claude", "Runs on my own computer", "Word export"]
 featured: true
 section: main
 thumbnail: "/projects/tax-memo-tool/issue.jpg"
@@ -73,7 +73,7 @@ chapters:
 
 <Section n="06" title="Legal & ethical considerations">
   <ul>
-    <li><strong>Confidentiality.</strong> Everything stays on my machine. Names and ID numbers are replaced with placeholders before text reaches Claude, and a guard refuses the call if an identifier slips through.</li>
+    <li><strong>Confidentiality.</strong> Everything stays on my machine. Names and ID numbers are replaced with placeholders before text reaches Claude, and the tool refuses to send anything if an identifier slips through.</li>
     <li><strong>Accuracy.</strong> The model never works from memory. Law is cited to the stored Code or regulation text for that tax year.</li>
     <li><strong>Professional judgment.</strong> The model proposes and the attorney decides, at every stage. The model's original draft and confidence level are kept beside the attorney's edits.</li>
     <li><strong>Open questions.</strong> Whether § 7216 (which limits disclosure of tax return information) requires client consent, and how Model Rule 1.6(c) and ABA Formal Opinion 512 bear on AI-assisted drafting, are flagged for supervising-attorney review before any real client data is used.</li>

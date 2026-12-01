@@ -4,7 +4,7 @@ order: 6
 summary: "A reading platform built around Paige, an AI literary companion you can chat with, talk to out loud, or read aloud to, plus Claude-powered recommendations and book clubs."
 date: "2026"
 tags: ["Product Build", "Prompt Design"]
-tools: ["Claude API", "Web Speech API", "React", "Node.js / Express", "PostgreSQL"]
+tools: ["Claude", "Browser voice tools", "Web app with a database"]
 featured: false
 section: other
 thumbnail: "/projects/paige/home.jpg"
@@ -48,7 +48,7 @@ chapters:
 <Section n="04" title="Verification">
   <p>The same principle as my legal tools, at lower stakes: constrain the model, then check its output in code.</p>
   <ul>
-    <li>Recommendations must come back in a fixed, machine-readable format. Any book the model returns that isn't on the candidate list is dropped, so Paige can't recommend a book that doesn't exist.</li>
+    <li>Recommendations must come back in a fixed format the code can check. Any book the model returns that isn't on the candidate list is dropped, so Paige can't recommend a book that doesn't exist.</li>
     <li>Tags that aren't on the fixed list are rejected.</li>
     <li>Paige is told to say when she isn't sure, and to use web search only for specific facts such as publication history or awards, never for opinions she can form herself.</li>
     <li>Recommendations are saved and only regenerated when the reader asks, so they stay stable and easy to review.</li>
